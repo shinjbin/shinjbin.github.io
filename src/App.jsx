@@ -43,7 +43,7 @@ const projects = [
     tag: 'Personal Platform',
     description: '아이디어를 실제 서비스로 운영하며 개발과 인프라 전 과정을 실험하는 개인 플랫폼입니다.',
     stack: ['React', 'Node.js', 'PostgreSQL', 'Kubernetes', 'ArgoCD'],
-    link: 'https://jaybeelab.com',
+    link: 'https://www.jaybeelab.com',
   },
   {
     number: '02',
