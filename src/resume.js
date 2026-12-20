@@ -107,7 +107,7 @@ export const presentations = [
 
 export const skills = [
   { label: 'Backend', items: ['Spring Boot', 'Express.js'] },
-  { label: 'Database', items: ['SQL'] },
+  { label: 'Database', items: ['Oracle', 'MongoDB', 'PostgreSQL'] },
   { label: 'Frontend', items: ['WebSquare', 'ExBuilder', 'React.js'] },
   { label: 'Languages', items: ['Java', 'Python', 'JavaScript'] },
   { label: 'Collaboration', items: ['Git'] },

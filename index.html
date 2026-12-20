@@ -9,6 +9,17 @@
     <meta property="og:description" content="Backend Developer 신정빈의 이력서와 경력기술서입니다." />
     <meta property="og:type" content="website" />
     <title>신정빈 | Backend Developer</title>
+    <script>
+      // 화면이 그려지기 전에 테마를 정해 깜빡임을 막습니다.
+      (function () {
+        var theme
+        try { theme = localStorage.getItem('theme') } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>

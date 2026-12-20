@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
 
 :root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fill: #f1f4f3;
   --ink: #1c1f1e;
   --muted: #5c6462;
   --line: #d9dedc;
@@ -10,7 +13,24 @@
   font-size: 16px;
   line-height: 1.7;
   color: var(--ink);
-  background: #ffffff;
+  background: var(--bg);
+}
+
+/* 인쇄는 항상 밝은 색으로 나오도록 화면에서만 어둡게 합니다. */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #151918;
+    --fill: #242a28;
+    --ink: #e6eae8;
+    --muted: #a3adaa;
+    --line: #39413e;
+    --accent: #55c7aa;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 * { box-sizing: border-box; }
@@ -24,25 +44,52 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .resume { max-width: 900px; margin: 0 auto; padding: 64px 32px 96px; }
 
 .profile { position: relative; display: grid; grid-template-columns: 168px 1fr; align-items: center; gap: 36px; }
-.photo { width: 168px; height: 168px; border-radius: 50%; border: 1px solid var(--line); background: #f1f4f3; object-fit: cover; object-position: 50% 10%; }
+.photo { width: 168px; height: 168px; border-radius: 50%; border: 1px solid var(--line); background: var(--fill); object-fit: cover; object-position: 50% 10%; }
 .profile h1 { font-size: 2.25rem; line-height: 1.3; font-weight: 700; }
 .profile h1 span { font-size: 1.25rem; font-weight: 400; color: var(--muted); }
 .profile .role { font-size: 1.125rem; color: var(--muted); }
 .contacts { list-style: none; padding: 0; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .9375rem; }
 .contacts li { display: flex; align-items: center; gap: 7px; }
 .contacts svg { flex: none; width: 17px; height: 17px; fill: var(--ink); }
-.profile button { position: absolute; top: 0; right: 0; }
-button {
-  font: inherit;
-  font-size: .875rem;
+
+.toc {
+  position: fixed;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s, visibility .2s;
+}
+.toc.visible { opacity: 1; visibility: visible; }
+.toc ul { list-style: none; padding: 0; }
+.toc a {
+  display: block;
+  padding: 4px 12px 4px 0;
+  border-right: 2px solid transparent;
+  font-size: .8125rem;
+  text-align: right;
+  text-decoration: none;
+  color: var(--muted);
+}
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current] { color: var(--accent); font-weight: 700; border-color: var(--accent); }
+
+.tools { position: fixed; right: 24px; bottom: 24px; display: grid; gap: 8px; }
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
   color: var(--ink);
-  background: none;
+  background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 6px 14px;
+  border-radius: 8px;
   cursor: pointer;
 }
-button:hover { border-color: var(--ink); }
+.tools button:hover { border-color: var(--ink); }
+.tools svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .section { margin-top: 52px; }
 .section > h2 {
@@ -73,7 +120,7 @@ h3 { font-size: 1.0625rem; line-height: 1.8rem; font-weight: 700; }
 .skill dt { font-size: .9375rem; font-weight: 500; }
 .skill dd { font-size: .9375rem; }
 
-.career, .topic { scroll-margin-top: 24px; }
+section, .career, .topic { scroll-margin-top: 24px; }
 .career + .career { margin-top: 56px; }
 .career > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; margin-bottom: 18px; }
 .career h3 { font-size: 1.25rem; }
@@ -85,7 +132,13 @@ h3 { font-size: 1.0625rem; line-height: 1.8rem; font-weight: 700; }
 .prose p + p { margin-top: 10px; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; }
 
+/* 본문 옆에 목차가 들어갈 자리가 없는 폭에서는 숨깁니다. */
+@media (max-width: 1120px) {
+  .toc { display: none; }
+}
+
 @media (max-width: 640px) {
+  .tools { right: 14px; bottom: 14px; }
   .resume { padding: 36px 20px 64px; }
   .profile { grid-template-columns: 1fr; gap: 20px; }
   .photo { width: 120px; height: 120px; }
@@ -101,7 +154,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .
 @media print {
   :root { font-size: 10pt; line-height: 1.5; --side: 34mm; }
   .resume { max-width: none; padding: 0; }
-  button, .detail-link { display: none; }
+  .toc, .tools, .detail-link { display: none; }
   a { color: inherit; text-decoration: none; }
   .profile { grid-template-columns: 32mm 1fr; gap: 24px; }
   .photo { width: 32mm; height: 32mm; print-color-adjust: exact; }

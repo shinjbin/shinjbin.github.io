@@ -1,4 +1,16 @@
+import { useEffect, useState } from 'react'
 import { careerDetails, certificates, education, experiences, introduce, presentations, profile, projects, skills } from './resume.js'
+
+const sectionTitles = {
+  introduce: 'Introduce',
+  experiences: 'Experiences',
+  projects: 'Projects',
+  presentation: 'Presentation',
+  skills: 'Skills',
+  education: 'Education',
+  certificate: 'Certificate',
+  career: '경력기술서',
+}
 
 const iconPaths = {
   Email: 'M2 4h20v2.2l-10 6.3L2 6.2V4Zm0 4.5 10 6.3 10-6.3V20H2V8.5Z',
@@ -14,10 +26,73 @@ function ContactIcon({ label }) {
   )
 }
 
-function Section({ title, className = '', children }) {
+// 스크롤을 내리면 나타나고, 지금 읽는 섹션을 강조하는 목차
+function TableOfContents() {
+  const [visible, setVisible] = useState(false)
+  const [active, setActive] = useState('introduce')
+
+  useEffect(() => {
+    const update = () => {
+      setVisible(window.scrollY > 200)
+      const passed = Object.keys(sectionTitles)
+        .filter((id) => document.getElementById(id).getBoundingClientRect().top <= 120)
+      setActive(passed.at(-1) ?? 'introduce')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
   return (
-    <section className={`section ${className}`}>
-      <h2>{title}</h2>
+    <nav className={visible ? 'toc visible' : 'toc'} aria-label="목차">
+      <ul>
+        {Object.entries(sectionTitles).map(([id, title]) => (
+          <li key={id}><a href={`#${id}`} aria-current={active === id ? 'true' : undefined}>{title}</a></li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+function Tools() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme)
+  const next = theme === 'dark' ? 'light' : 'dark'
+  const themeLabel = next === 'dark' ? '다크 모드로 전환' : '라이트 모드로 전환'
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#151918' : '#ffffff'
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme(next)
+    try { localStorage.setItem('theme', next) } catch { /* 저장이 막힌 브라우저에서는 이번 방문에만 적용 */ }
+  }
+
+  return (
+    <div className="tools">
+      <button type="button" aria-label="인쇄 / PDF 저장" title="인쇄 / PDF 저장" onClick={() => window.print()}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z" /></svg>
+      </button>
+      <button type="button" aria-label={themeLabel} title={themeLabel} onClick={toggleTheme}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {next === 'dark'
+            ? <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z" />
+            : <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800" />}
+        </svg>
+      </button>
+    </div>
+  )
+}
+
+function Section({ id, className = '', children }) {
+  return (
+    <section className={`section ${className}`} id={id}>
+      <h2>{sectionTitles[id]}</h2>
       {children}
     </section>
   )
@@ -101,20 +176,19 @@ function App() {
             ))}
           </ul>
         </div>
-        <button type="button" onClick={() => window.print()}>인쇄 / PDF 저장</button>
       </header>
 
-      <Section title="Introduce">
+      <Section id="introduce">
         <div className="prose">{introduce.map((text) => <p key={text}>{text}</p>)}</div>
       </Section>
-      <Section title="Experiences"><Entries items={experiences} /></Section>
-      <Section title="Projects">
+      <Section id="experiences"><Entries items={experiences} /></Section>
+      <Section id="projects">
         {projects.map((project) => <Project project={project} key={project.title} />)}
       </Section>
-      <Section title="Presentation">
+      <Section id="presentation">
         {presentations.map((item) => <Project project={item} key={item.title} />)}
       </Section>
-      <Section title="Skills">
+      <Section id="skills">
         <dl>
           {skills.map((skill) => (
             <div className="row skill" key={skill.label}>
@@ -124,11 +198,13 @@ function App() {
           ))}
         </dl>
       </Section>
-      <Section title="Education"><Entries items={education} /></Section>
-      <Section title="Certificate"><Entries items={certificates} /></Section>
-      <Section title="경력기술서" className="career-section">
+      <Section id="education"><Entries items={education} /></Section>
+      <Section id="certificate"><Entries items={certificates} /></Section>
+      <Section id="career" className="career-section">
         {careerDetails.map((detail) => <CareerDetail detail={detail} key={detail.id} />)}
       </Section>
+      <TableOfContents />
+      <Tools />
     </main>
   )
 }
