@@ -5,6 +5,8 @@ export const profile = {
   name: '신정빈',
   nameEn: 'Jeongbin Shin',
   role: 'Backend Developer',
+  // 사진을 public 폴더에 넣고 경로를 적으면 표시됩니다. 예: '/profile.jpg'
+  photo: '/profile.jpg',
   contacts: [
     { label: 'Email', text: 'shinbin6990@gmail.com', href: 'mailto:shinbin6990@gmail.com' },
     { label: 'GitHub', text: 'github.com/shinjbin', href: 'https://github.com/shinjbin/shinjbin' },
@@ -15,6 +17,12 @@ export const profile = {
     },
   ],
 }
+
+export const introduce = [
+  'LG CNS에서 보험사 차세대 시스템을 구축하고 있는 백엔드 개발자입니다. SGI서울보증보험 프로젝트를 거쳐, 현재는 미래에셋생명 프로젝트에서 파트 내 메인 개발자로 보험금 지급 전 과정과 자동심사 시스템을 설계하고 개발하고 있습니다.',
+  '기능을 구현하기 전에 업무 흐름과 데이터의 관계를 먼저 이해하려고 합니다. 모놀리식 시스템을 MSA로 전환하면서 업무 경계와 트랜잭션 범위, 장애 시 복구 방식, 성능까지 함께 설계한 경험이 있습니다.',
+  '반복되는 비효율은 직접 도구를 만들어 해결합니다. 200명 이상의 프로젝트 개발자가 사용할 수 있는 개발 지원 플랫폼을 AI를 활용해 구축했고, 개인 서버에서 Jaybee Lab을 운영하며 개발부터 배포까지 직접 다루고 있습니다.',
+]
 
 export const experiences = [
   { period: '2023.07 ~ 현재', title: 'LG CNS', detail: 'Backend Engineer (금융 DX Engineer)' },
@@ -80,6 +88,20 @@ export const projects = [
       'React', 'Node.js', 'PostgreSQL', 'Docker', 'Kubernetes', 'ArgoCD', 'Git',
       'Codex', 'Claude Code', 'Prometheus', 'Grafana',
     ],
+  },
+]
+
+export const presentations = [
+  {
+    side: 'LG CNS',
+    title: 'AI를 활용한 사내 개발 지원 플랫폼 구축',
+    org: '미래에셋생명 차세대 프로젝트',
+    points: [
+      'AI를 활용해 사내 개발 지원 플랫폼을 제작하고, 이를 통해 개발 생산성을 높인 사례 발표',
+      '프로젝트 내 발표 세션에서 수상',
+      '사내 AX 전문가 자격증 취득',
+    ],
+    detailId: 'detail-platform',
   },
 ]
 
@@ -170,6 +192,7 @@ export const careerDetails = [
         ],
       },
       {
+        id: 'detail-platform',
         title: '3. 프로젝트 개발 업무 자동화 및 내부 개발 플랫폼 구축',
         blocks: [
           {
